@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="ku" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>وانێن من</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;padding:24px 16px;text-align:center;font-family:"Noto Naskh Arabic",Tahoma,sans-serif;background:linear-gradient(135deg,#1b1145,#4a1d6e,#0f4c5c);background-size:300% 300%;animation:sky 14s ease infinite alternate}
+@keyframes sky{to{background-position:100% 100%}}
+.card{overflow:hidden;position:relative;max-width:560px;margin:auto;padding:30px 22px;border-radius:32px;color:#fff;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.25);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
+.icon{font-size:90px;animation:float 3s ease-in-out infinite alternate}
+@keyframes float{to{transform:translateY(-12px)}}
+h1{font-size:27px;color:#ffd166}
+p{font-size:20px;line-height:2.1;white-space:pre-line}
+button{display:block;width:100%;margin-top:12px;padding:18px;border:0;border-radius:20px;font:bold 20px Tahoma,sans-serif;color:#1b1145;background:linear-gradient(90deg,#ffd166,#ff7b89);cursor:pointer;transition:transform .15s}
+button:active{transform:scale(.96)}
+button:focus-visible{outline:3px solid #fff}
+button.back{background:transparent;color:#fff;border:2px solid rgba(255,255,255,.5);padding:12px}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.tiles button{margin:0;min-height:100px}
+.tiles button:nth-child(3n+2){background:#5ee0d0}
+.tiles button:nth-child(3n){background:#b9a6ff}
+input{width:100%;padding:18px;font:20px Tahoma,sans-serif;text-align:center;border:0;border-radius:20px;background:#fff;color:#1b1145}
+.bar{height:10px;border-radius:9px;background:rgba(255,255,255,.2);overflow:hidden}
+.bar i{display:block;height:100%;background:#5ee0d0}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+.slide{animation:in .8s ease;min-height:130px}
+@keyframes in{from{opacity:0;transform:translateY(20px)}}
+.scene{position:relative;height:250px;overflow:hidden;direction:ltr;border-radius:24px;background:radial-gradient(circle at 50% 120%,#7b2ff7,#14103a 60%,#050414);box-shadow:0 0 35px #7b2ff799,inset 0 0 0 1px #5ee0d066}
+.scene span{position:absolute}
+.scene .star{width:3px;height:3px;border-radius:50%;background:#fff;animation:twinkle 1.6s ease-in-out infinite alternate}
+.floor{position:absolute;left:-50%;width:200%;bottom:0;height:80px;background:repeating-linear-gradient(90deg,#5ee0d088 0 1px,transparent 1px 34px),repeating-linear-gradient(#5ee0d088 0 1px,transparent 1px 16px);transform:perspective(120px) rotateX(45deg);transform-origin:bottom}
+.scene .orbit{top:25px;left:calc(50% - 85px);width:170px;height:170px;border:2px dashed #ffd16688;border-radius:50%;animation:spin 7s linear infinite}
+.orbit b{position:absolute;top:-16px;left:68px;font-size:30px}
+.scene .thing{top:65px;left:calc(50% - 42px);width:84px;font-size:70px;filter:drop-shadow(0 0 18px #5ee0d0);animation:jump 1.2s ease-in-out infinite alternate}
+.scene .teacher{bottom:8px;right:12px;font-size:58px;animation:jump .7s ease-in-out infinite alternate}
+@keyframes twinkle{to{opacity:.15;transform:scale(2)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes jump{to{transform:translateY(-14px)}}
+.paused *{animation-play-state:paused!important}
+.scene .rocket{bottom:-40px;left:-40px;font-size:34px;animation:fly 6s linear infinite}
+.scene .planet{top:14px;left:18px;font-size:40px;animation:jump 3s ease-in-out infinite alternate}
+.scene .meteor{top:20px;right:-120px;width:110px;height:2px;background:linear-gradient(90deg,#fff,transparent);animation:shoot 3.5s linear infinite}
+.scene .balloon{bottom:-50px;font-size:30px;animation:rise 7s linear infinite}
+.confetti{position:absolute;top:-20px;width:10px;height:16px;pointer-events:none;animation:fall 3s linear forwards}
+@keyframes fly{to{transform:translate(520px,-340px)}}
+@keyframes shoot{40%,100%{transform:translate(-600px,220px) rotate(-20deg)}}
+@keyframes rise{to{transform:translateY(-330px)}}
+@keyframes fall{to{transform:translateY(105vh) rotate(720deg)}}
+.card{box-shadow:0 20px 60px #0008,0 0 0 1px #fff3}
+h1{background:linear-gradient(90deg,#ffd166,#ff7b89,#b9a6ff,#5ee0d0,#ffd166);background-size:300%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 6s linear infinite;line-height:1.7}
+@keyframes shine{to{background-position:300%}}
+.tiles button{box-shadow:0 8px 0 #0005,inset 0 2px 0 #fff8;font-size:21px;animation:pop .5s ease backwards}
+.tiles button:nth-child(2n){animation-delay:.12s}
+.tiles button:active{box-shadow:0 2px 0 #0005}
+@keyframes pop{from{opacity:0;transform:scale(.6)}}
+body{background:#07061a;animation:none;overflow-x:hidden}
+.bg{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
+.bg i{position:absolute;width:70vmax;height:70vmax;border-radius:50%;opacity:.55;background:radial-gradient(circle,var(--c),transparent 65%);animation:roam var(--d) ease-in-out infinite alternate}
+.bg i:nth-child(1){--c:#7b2ff7;--d:11s;top:-30vmax;left:-25vmax}
+.bg i:nth-child(2){--c:#00d4ff;--d:14s;top:10vh;right:-40vmax}
+.bg i:nth-child(3){--c:#ff3d8b;--d:17s;bottom:-35vmax;left:-20vmax}
+.bg i:nth-child(4){--c:#19e6a0;--d:13s;bottom:-25vmax;right:-30vmax}
+.bg b{position:absolute;bottom:-20px;width:6px;height:6px;border-radius:50%;background:#fff;box-shadow:0 0 12px 3px #9be8ff;animation:up linear infinite}
+@keyframes roam{to{transform:translate(18vw,12vh) scale(1.3)}}
+@keyframes up{to{transform:translateY(-110vh);opacity:0}}
+</style>
+</head>
+<body>
+<div class="bg" id="bg" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+<div class="card" id="app"></div>
+<script>
+// هەر وانەیەک: "نڤیسینا وانێ" — وانێن نوی ل ناڤ [ ] زێدە بکە، ب (,) ژێک جودا بکە
+const subjects=[
+ {name:"تەکنەلۆژیا",icon:"🤖",lessons:["ژیرییا دەستکرد\nکۆمپیوتەر ژ داتایان فێر دبیت، وەک ناسینا وێنە و دەنگی.", "ڕۆبۆت\nئامیرەکە کو دشێت هندەک کاران ب خۆ بکەت.", "کلاود\nفایلێن تە ل سەر سێرڤەرەکی دهێنە هەلگرتن و ب ئینتەرنێتێ دگەهیێ.", "پاراستنا سایبەری\nپاسوۆردەکێ درێژ بکاربینە و نەدە کەسەکێ.", "درۆن\nفڕۆکەیەکا بچویکە بێی فڕۆکەڤان، بۆ وێنەگرتن و هاریکاریێ.", "چاپکەرێ سێ ڕەهەندی\nتشتان قات ب قات چێدکەت.", "وزەیا پاک\nژ ڕۆژێ و بایی کارەب دهێتە بەرهەمئینان."]},
+ {name:"کۆمپیوتەر",icon:"💻",lessons:["کۆمپیوتەر\nئامیرەکێ ئەلەکترۆنی یە کو زانیاریان وەردگریت و کار ل سەر دکەت.", "هاردوێر\nئەو پشکێن کۆمپیوتەری نە یێن کو دەستێ مە دگەهیتێ.", "سۆفتوێر\nبەرنامەیێن کو ل سەر کۆمپیوتەری کار دکەن.", "شاشە\nوێنە و نڤیسینێ نیشا مە ددەت.", "کیبۆرد\nپێ تیپ و ژمارەیان دنڤیسین.", "ماوس\nپێ نیشانەکێ ل سەر شاشێ دلڤینین.", "پرۆسێسەر\nمێشکێ کۆمپیوتەری یە و کاران بجهـ دئینیت.", "ڕام\nبیرگەیەکا دەمکی یە، دەمێ کۆمپیوتەر ڤەدمریت ڤالا دبیت.", "هارد\nزانیاریان بۆ دەمەکێ درێژ هەلدگریت.", "مازەربۆرد\nتەختەیەکێ سەرەکی یە کو هەمی پشک پێڤە دهێنە گرێدان.", "پرینتەر\nنڤیسین و وێنەیان ل سەر کاغەزێ چاپ دکەت.", "سکانەر\nکاغەز و وێنەیان دئینیتە ناڤ کۆمپیوتەری.", "کامێرا\nوێنە و ڤیدیۆیان دگریت.", "مایکرۆفۆن\nدەنگێ مە دئینیتە ناڤ کۆمپیوتەری.", "سپیکەر\nدەنگی دەردئێخیت.", "فایل\nزانیاریێن هەلگرتی نە ب ناڤەکێ.", "فۆلدەر\nجهێ کۆمکرن و ڕێکخستنا فایلان ە.", "ویندۆز\nسیستەمەکێ کارپێکرنێ یە.", "دێسکتۆپ\nشاشەیا سەرەکی یا پشتی ڤەبوونێ.", "ئایکۆن\nوێنەیەکێ بچویکە کو بەرنامەیەکێ ڤەدکەت.", "ئینتەرنێت\nتۆڕەکا جیهانی یە کو کۆمپیوتەران پێکڤە گرێددەت.", "ماڵپەر\nکۆمەکا لاپەڕانە ل سەر ئینتەرنێتێ.", "ئیمەیل\nپەیامەکا ئەلەکترۆنی یە.", "پاسوۆرد\nپەیڤەکا نهێنی یە کو هەژمارا تە دپارێزیت.", "ڤایرۆس\nبەرنامەیەکێ خرابە کو زیانێ دگەهینیت کۆمپیوتەری."]},
+ {name:"بیرکاری",icon:"➗",lessons:[
+  "کۆمکرن: دوو ژمارە یان پتر دکەینە ئێک.\n5 + 3 = 8",
+  "لێکدان: کۆمکرنا دووبارەیە.\n4 × 3 = 12"]},
+ {name:"زانست",icon:"🔬",lessons:[
+  "ئاڤ ب سێ حالەتان هەیە: رەق، شلە و گاز.",
+  "ڕووەک ب تیشکا ڕۆژێ خوارنا خۆ چێدکەن."]},
+ {name:"ئینگلیزی",icon:"🇬🇧",lang:"en-US",lessons:["Hello\n= سلاڤ", "Thank you\n= سوپاس", "Yes\n= بەلێ", "No\n= نەخێر", "Water\n= ئاڤ", "Bread\n= نان", "House\n= مال", "School\n= قوتابخانە", "Book\n= پەرتووک", "Friend\n= هەڤال", "Mother\n= دایک", "Father\n= باب"]},
+ {name:"عەرەبی",icon:"🗣️",lang:"ar-SA",lessons:["مرحبا\n= سلاڤ", "شكرا\n= سوپاس", "نعم\n= بەلێ", "لا\n= نەخێر", "ماء\n= ئاڤ", "خبز\n= نان", "بيت\n= مال", "مدرسة\n= قوتابخانە", "كتاب\n= پەرتووک", "صديق\n= هەڤال", "أم\n= دایک", "أب\n= باب"]},
+ {name:"تورکی",icon:"🇹🇷",lang:"tr-TR",lessons:["Merhaba\n= سلاڤ", "Teşekkürler\n= سوپاس", "Evet\n= بەلێ", "Hayır\n= نەخێر", "Su\n= ئاڤ", "Ekmek\n= نان", "Ev\n= مال", "Okul\n= قوتابخانە", "Kitap\n= پەرتووک", "Arkadaş\n= هەڤال", "Anne\n= دایک", "Baba\n= باب"]},
+ {name:"ئەلمانی",icon:"🇩🇪",lang:"de-DE",lessons:["Hallo\n= سلاڤ", "Danke\n= سوپاس", "Ja\n= بەلێ", "Nein\n= نەخێر", "Wasser\n= ئاڤ", "Brot\n= نان", "Haus\n= مال", "Schule\n= قوتابخانە", "Buch\n= پەرتووک", "Freund\n= هەڤال", "Mutter\n= دایک", "Vater\n= باب"]},
+ {name:"جوگرافیا",icon:"🌍",lessons:[
+  "عەرد ل دۆرێ ڕۆژێ دزڤڕیت و گەڕەکا تمام نێزیکی 365 ڕۆژان ڤەدکێشیت."]},
+ {name:"مێژوو",icon:"🏛️",lessons:[
+  "مێژوو خواندنا ڕویدانێن دەمێ بۆری یە."]},
+ {name:"کوردی",icon:"📖",lessons:[
+  "ناڤ ئەو پەیڤە یا کو کەسەک، تشتەک یان جهەک پێ دهێتە نیاسین."]}
+];
+
+const app=document.getElementById("app");
+// بابەتێن نوی: دەمێ بابەتەک خلاس دبیت، ئێک ژ ڤان جهێ وی دگریت
+const reserve=[
+ {name:"فیزیا",icon:"⚛️",lessons:["هێز\nهێز دشێت تشتەکی بلڤینیت یان ڕاوەستینیت.","ڕۆناهی\nڕۆناهی ب ڕاستەهێل دچیت."]},
+ {name:"کیمیا",icon:"🧪",lessons:["گەردیلە\nهەمی تشت ژ گەردیلەیان پێک دهێن.","ئاڤ\nگەردەکا ئاڤێ H₂O یە."]},
+ {name:"زیندەزانی",icon:"🧬",lessons:["خانە\nخانە بچویکترین یەکەیا ژیانێ یە.","دل\nدل خوینێ د لەشی دا دگەڕینیت."]},
+ {name:"ئەستێرەزانی",icon:"🪐",lessons:["ڕۆژ\nڕۆژ ستێرەکە.","هەیڤ\nهەیڤ ل دۆرێ عەردی دزڤڕیت."]}
+];
+const active=()=>subjects.concat(reserve).filter(x=>!load("done-"+x.name)).slice(0,subjects.length);
+const TOTAL=550,DAILY=25;
+let s=null,i=0,student="",asked=false;
+function el(tag,text,cls,click){
+  const e=document.createElement(tag);
+  e.textContent=s&&s.lessons.includes(text)?text:tr(text);
+  if(cls)e.className=cls;
+  if(click)e.onclick=click;
+  app.append(e);
+}
+let quiz=null,q=0,score=0;
+const mem={};
+function save(k,v){mem[k]=v;try{localStorage.setItem(k,v)}catch(e){}}
+function load(k){if(k in mem)return +mem[k];try{return +localStorage.getItem(k)||0}catch(e){return 0}}
+let timer=null,paused=false;
+function playVideo(k){
+  paused=false;
+  const start=Math.floor(Math.min(i,s.lessons.length-1)/DAILY)*DAILY;
+  const list=s.lessons.slice(start,start+DAILY);
+  const day=start/DAILY+1;
+  clearTimeout(timer);
+  app.innerHTML="";
+  const end=k>=list.length;
+  const sc=document.createElement("div");sc.className="scene";
+  sc.innerHTML=Array.from({length:35},()=>`<span class="star" style="left:${Math.random()*100}%;top:${Math.random()*70}%;animation-delay:${Math.random()*2}s"></span>`).join("")+`<div class="floor"></div><span class="orbit"><b>✨</b></span><span class="thing">${s.icon}</span><span class="teacher">🤖</span><span class="rocket">🚀</span><span class="planet">🪐</span><span class="meteor"></span><span class="balloon" style="left:22%">🎈</span><span class="balloon" style="left:70%;animation-delay:3s">💡</span>`;
+  app.append(sc);
+  el("h1",end?"ڤیدیۆ خلاس بوو 🎉":`${s.name} — ڕۆژ ${day}`);
+  el("p",end?"تە چ مفا وەرگرت؟ بۆ هەڤالەکێ خۆ بێژە.":list[k],"slide");
+  if(end)for(let j=0;j<50;j++){
+    el("i","","confetti");
+    const c=app.lastChild;
+    c.style.cssText=`left:${Math.random()*100}%;background:hsl(${Math.random()*360},90%,65%);animation-delay:${Math.random()}s`;
+  }
+  if(end)el("button","دووبارە ببینە","",()=>playVideo(0));
+  else{
+    const bar=document.createElement("div");bar.className="bar";
+    bar.innerHTML=`<i style="width:${(k+1)/list.length*100}%"></i>`;app.append(bar);
+    const w=app.querySelector(".slide"), chars=list[k].split(" ");
+    w.textContent="";
+    let c=0;
+    const type=()=>{
+      if(!w.isConnected)return;
+      if(paused){setTimeout(type,250);return}
+      w.textContent=chars.slice(0,++c).join(" ");
+      if(c<chars.length)setTimeout(type,250);
+    };
+    type();
+    const next=()=>{timer=setTimeout(()=>playVideo(k+1),Math.max(6000,chars.length*250+2500))};
+    next();
+    el("button","⏸ ڕاوەستینە","",()=>{
+      paused=!paused;sc.classList.toggle("paused",paused);
+      if(paused)clearTimeout(timer);else next();
+      pb.textContent=tr(paused?"▶ بەردەوامبە":"⏸ ڕاوەستینە");
+    });
+    const pb=app.lastChild;
+    el("button","خالا پاشی ⏭","back",()=>playVideo(k+1));
+  }
+  el("button","ڤەگەڕە","back",()=>{clearTimeout(timer);show()});
+}
+let ui=0;
+const WORDS=[["ناڤێ تەیێ سێ قۆلی چییە؟", "ما اسمك الثلاثي؟", "What is your full name?"], ["ناڤ، ناڤێ باب، ناڤێ باپیر", "الاسم، اسم الأب، اسم الجد", "Name, father, grandfather"], ["هیڤیە هەر سێ ناڤان بنڤیسە.", "اكتب الأسماء الثلاثة من فضلك.", "Please write all three names."], ["دەستپێبکە", "ابدأ", "Start"], ["چەند پرسیارەک", "بعض الأسئلة", "A few questions"], ["عەمرێ تە چەندە؟", "كم عمرك؟", "How old are you?"], ["تو د چ هەیڤێ دا بوویی؟", "في أي شهر ولدت؟", "Which month were you born?"], ["مالا تە ل کیژ باژێرێ کوردستانێ یە؟", "في أي مدينة في كردستان تسكن؟", "Which Kurdistan city do you live in?"], ["دەرباز بکە", "تخطَّ", "Skip"], ["بخێرهاتی", "أهلاً", "Welcome"], ["بابەتەکێ هەلبژێرە", "اختر مادة", "Choose a subject"], ["ڤیدیۆیا ئەڤرۆ ببینە", "شاهد فيديو اليوم", "Watch today's video"], ["ڤیدیۆ خلاس بوو", "انتهى الفيديو", "Video finished"], ["تە چ مفا وەرگرت؟ بۆ هەڤالەکێ خۆ بێژە.", "ماذا استفدت؟ أخبر صديقاً.", "What did you learn? Tell a friend."], ["دووبارە ببینە", "شاهد مرة أخرى", "Watch again"], ["بەردەوامبە", "تابع", "Resume"], ["ڕاوەستینە", "إيقاف", "Pause"], ["خالا پاشی", "النقطة التالية", "Next point"], ["ڤەگەڕە", "رجوع", "Back"], ["ناڤەرۆکا ڤی لاپەڕی هێشتا نەهاتیە زێدەکرن.", "لم يُضف محتوى هذه الصفحة بعد.", "This page has no content yet."], ["٢٥ لاپەڕێن ئەڤرۆ تمام بوون.", "اكتملت صفحات اليوم.", "Today's 25 pages are done."], ["گوه لێ ببە", "استمع", "Listen"], ["وانەیا بەری", "الدرس السابق", "Previous lesson"], ["وانەیا دی", "الدرس التالي", "Next lesson"], ["هەمی بابەت", "كل المواد", "All subjects"], ["دوماهی", "النهاية", "Finish"], ["پیرۆزە", "مبروك", "Congratulations"], ["تە بابەتێ", "أنهيت مادة", "You finished"], ["خلاس کر", "بنجاح", "successfully"], ["پاشی", "التالي", "Next"], ["تەکنەلۆژیا", "التكنولوجيا", "Technology"], ["کۆمپیوتەر", "الحاسوب", "Computer"], ["بیرکاری", "الرياضيات", "Math"], ["زانست", "العلوم", "Science"], ["ئینگلیزی", "الإنكليزية", "English"], ["عەرەبی", "العربية", "Arabic"], ["تورکی", "التركية", "Turkish"], ["ئەلمانی", "الألمانية", "German"], ["جوگرافیا", "الجغرافيا", "Geography"], ["مێژوو", "التاريخ", "History"], ["کوردی", "الكردية", "Kurdish"], ["ئەستێرەزانی", "علم الفلك", "Astronomy"], ["فیزیا", "الفيزياء", "Physics"], ["کیمیا", "الكيمياء", "Chemistry"], ["زیندەزانی", "الأحياء", "Biology"], ["لاپەر", "صفحة", "page"], ["ڕۆژ", "اليوم", "Day"], [" ژ ", " من ", " of "]];
+const tr=x=>ui?WORDS.reduce((a,w)=>a.split(w[0]).join(w[ui]),x):x;
+const pick=document.createElement("select");
+["کوردی","العربية","English"].forEach((n,k)=>pick.add(new Option(n,k)));
+pick.setAttribute("aria-label","Language");
+pick.style.cssText="display:block;margin:0 auto 12px;padding:10px 18px;border-radius:14px;font:18px Tahoma";
+app.before(pick);
+pick.onchange=()=>{ui=+pick.value;document.documentElement.dir=ui===2?"ltr":"rtl";clearTimeout(timer);show()};
+function show(){
+  app.innerHTML="";
+  if(!student){
+    el("h1","ناڤێ تەیێ سێ قۆلی چییە؟");
+    const n=document.createElement("input"), m=document.createElement("p");
+    n.placeholder=tr("ناڤ، ناڤێ باب، ناڤێ باپیر");
+    app.append(n);
+    el("button","دەستپێبکە","",()=>{
+      const v=n.value.trim();
+      if(v.split(/\s+/).length<3){m.textContent=tr("هیڤیە هەر سێ ناڤان بنڤیسە.");return}
+      student=v;show();
+    });
+    app.append(m);
+    return;
+  }
+  if(!asked){
+    const ask=(label,list)=>{
+      el("p",label);
+      const n=document.createElement(list?"select":"input");
+      if(list)for(const v of ["هەلبژێرە",...list])n.add(new Option(v));
+      else{n.type="number";n.min=1;n.inputMode="numeric"}
+      n.style.cssText="width:100%;padding:16px;border-radius:20px;font:20px Tahoma;text-align:center";
+      app.append(n);
+    };
+    el("h1","چەند پرسیارەک");
+    ask("عەمرێ تە چەندە؟");
+    ask("تو د چ هەیڤێ دا بوویی؟",[1,2,3,4,5,6,7,8,9,10,11,12]);
+    ask("مالا تە ل کیژ باژێرێ کوردستانێ یە؟",["دهۆک","هەولێر","سلێمانی","زاخۆ","ئاکرێ","ئامێدی","هەلەبجە","کەرکووک","باژێرەکێ دی"]);
+    el("button","پاشی","",()=>{asked=true;show()});
+    el("button","دەرباز بکە","back",()=>{asked=true;show()});
+    return;
+  }
+  if(!s){
+    el("p","بخێرهاتی "+student);
+    el("h1","بابەتەکێ هەلبژێرە");
+    active().forEach(x=>el("button",x.icon+" "+x.name,"",()=>{s=x;i=load("page-"+x.name);show()}));
+    const g=document.createElement("div");g.className="tiles";g.append(...app.querySelectorAll("button"));app.append(g);
+    return;
+  }
+  el("div",s.icon,"icon");
+  if(i===TOTAL){
+    save("done-"+s.name,1);
+    el("h1","پیرۆزە 🎉");
+    el("p",`تە بابەتێ ${s.name} خلاس کر.`);
+  }else{
+    const day=Math.floor(i/DAILY)+1, n=i%DAILY+1;
+    el("h1",`${s.name} (${i+1} ژ ${TOTAL})`);
+    const bar=document.createElement("div");bar.className="bar";bar.innerHTML=`<i style="width:${n/DAILY*100}%"></i>`;app.append(bar);
+    el("p",`ڕۆژ ${day} ژ ${TOTAL/DAILY} — لاپەر ${n} ژ ${DAILY}`);
+    el("p",s.lessons[i]||"ناڤەرۆکا ڤی لاپەڕی هێشتا نەهاتیە زێدەکرن.");
+    if(s.lang&&s.lessons[i])el("button","🔊 گوه لێ ببە","back",()=>{
+      try{const u=new SpeechSynthesisUtterance(s.lessons[i].split("\n")[0]);u.lang=s.lang;u.rate=.8;speechSynthesis.cancel();speechSynthesis.speak(u)}
+      catch(e){alert("ئەڤ ئامیرە دەنگی پشتەڤانی ناکەت")}
+    });
+    if(n===DAILY)el("p","🎉 ٢٥ لاپەڕێن ئەڤرۆ تمام بوون.");
+    el("button",i===TOTAL-1?"دوماهی":"وانەیا دی","",()=>go(i+1));
+  }
+  if(i<TOTAL&&s.lessons[i]&&(i%DAILY===DAILY-1||i===s.lessons.length-1))el("button","▶ ڤیدیۆیا ئەڤرۆ ببینە","",()=>playVideo(0));
+  if(i>0&&i<TOTAL)el("button","وانەیا بەری","back",()=>go(i-1));
+  el("button","هەمی بابەت","back",()=>{s=null;show()});
+}
+function go(x){
+  i=x;
+  save("page-"+s.name,i);
+  show();
+}
+for(let k=0;k<28;k++){
+  const d=document.createElement("b");
+  d.style.cssText=`left:${Math.random()*100}%;animation-duration:${7+Math.random()*12}s;animation-delay:-${Math.random()*15}s`;
+  document.getElementById("bg").append(d);
+}
+show();
+</script>
+</body>
+</html>
